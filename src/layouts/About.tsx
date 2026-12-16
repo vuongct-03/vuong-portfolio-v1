@@ -4,7 +4,7 @@ const content = {
     greeting: "Xin chào, mình là",
     introduction:
       "Mình có niềm đam mê rất lớn với việc chuyển đổi số và phát triển hệ thống, đặc biệt là phát triển ứng dụng web cho các thương hiệu và doanh nghiệp. Việc phát triển hệ thống giúp các đơn vị tối ưu quy trình để công việc diễn ra trơn tru và hiệu quả hơn. Đồng thời, mình cũng có cơ hội học hỏi nhiều điều về cách từng thương hiệu và doanh vận hành trong quá trình xây dựng hệ thống.",
-    educationLead: "Mình học ngành",
+    educationLead: "Ngành",
     field: "Công nghệ Thông tin",
     majorLead: "chuyên ngành",
     major: "Hệ thống Thông tin",
