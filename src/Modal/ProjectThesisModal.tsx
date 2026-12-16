@@ -1,22 +1,76 @@
-
 import { Modal } from "react-bootstrap";
-import {
-  CheckCircle2,
-  Layers3,
-  Network,
-} from "lucide-react";
+import { CheckCircle2, Layers3, Network } from "lucide-react";
 
 import "./ProjectLoCoModal.css";
 
-interface Props {
+const content = {
+  vi: {
+    subtitle: "Hệ thống thương mại điện tử nội thất theo kiến trúc microservices",
+    closeLabel: "Đóng",
+    overviewHeading: "Tổng quan dự án",
+    overview: [
+      "Nghiên cứu và phát triển nền tảng thương mại điện tử nội thất theo kiến trúc microservices, hướng đến khả năng mở rộng, dễ bảo trì và quản lý độc lập các chức năng nghiệp vụ.",
+      "Nền tảng kết nối người mua và nhà bán hàng, đồng thời tích hợp thanh toán, vận chuyển và gợi ý sản phẩm để hỗ trợ quá trình mua sắm trực tuyến.",
+    ],
+    featuresHeading: "Chức năng chính",
+    features: [
+      "Quản lý sản phẩm, danh mục, tồn kho và thông tin nhà bán hàng.",
+      "Hỗ trợ giỏ hàng, đặt hàng, đánh giá sản phẩm, quản lý và theo dõi đơn hàng.",
+      "Tích hợp thanh toán trực tuyến qua VNPay và vận chuyển qua GHN.",
+      "Xác thực và phân quyền theo vai trò để kiểm soát quyền sử dụng các chức năng.",
+      "Quản lý chương trình khuyến mãi và hỗ trợ hoạt động bán hàng.",
+      "Gợi ý sản phẩm dựa trên mức độ tương đồng và hành vi tương tác của người dùng.",
+      "Cung cấp giao diện quản trị và quản lý phù hợp với từng vai trò.",
+    ],
+    architectureHeading: "Kiến trúc và giải pháp kỹ thuật",
+    architecture: [
+      "Phân tách các chức năng nghiệp vụ thành những dịch vụ độc lập theo kiến trúc microservices.",
+      "Sử dụng Spring Cloud Gateway để định tuyến, Eureka để khám phá dịch vụ và OpenFeign để giao tiếp giữa các dịch vụ.",
+      "Sử dụng Apache Kafka để trao đổi sự kiện bất đồng bộ giữa các dịch vụ.",
+      "Kết hợp MySQL và MongoDB để lưu trữ dữ liệu theo đặc điểm của từng dịch vụ.",
+      "Áp dụng Spring Security, JWT và RBAC để xác thực, phân quyền và bảo vệ tài nguyên hệ thống.",
+      "Sử dụng độ tương đồng cosine (Cosine Similarity) trong chức năng gợi ý sản phẩm.",
+    ],
+  },
+  en: {
+    subtitle: "Microservices-based furniture e-commerce platform",
+    closeLabel: "Close",
+    overviewHeading: "Project Overview",
+    overview: [
+      "Researched and developed a furniture e-commerce platform using a microservices architecture to support scalability, simplify maintenance, and allow business capabilities to be managed independently.",
+      "The platform connects buyers and sellers and integrates payments, shipping, and product recommendations to support online shopping.",
+    ],
+    featuresHeading: "Key Features",
+    features: [
+      "Manage products, categories, inventory, and seller information.",
+      "Support shopping carts, checkout, product reviews, order management, and order tracking.",
+      "Integrate online payments through VNPay and shipping through GHN.",
+      "Authenticate users and control access to features based on their roles.",
+      "Manage promotions and support sales operations.",
+      "Recommend products based on similarity and user interactions.",
+      "Provide administration and management interfaces tailored to each role.",
+    ],
+    architectureHeading: "Architecture and Technical Design",
+    architecture: [
+      "Organize business capabilities into independent microservices.",
+      "Use Spring Cloud Gateway for routing, Eureka for service discovery, and OpenFeign for communication between services.",
+      "Use Apache Kafka for asynchronous event exchange between services.",
+      "Use MySQL and MongoDB according to each service’s data storage needs.",
+      "Use Spring Security, JWT, and RBAC to authenticate users, control access, and protect system resources.",
+      "Apply cosine similarity to generate product recommendations.",
+    ],
+  },
+};
+
+type Props = {
   show: boolean;
   onHide: () => void;
-}
+  language: keyof typeof content;
+};
 
-export default function ProjectThesisModal({
-  show,
-  onHide,
-}: Props) {
+export default function ProjectThesisModal({ show, onHide, language }: Props) {
+  const text = content[language];
+
   return (
     <Modal
       show={show}
@@ -25,145 +79,52 @@ export default function ProjectThesisModal({
       size="xl"
       scrollable
       className="project-detail-modal"
+      aria-labelledby="project-thesis-modal-title"
     >
-      <Modal.Header closeButton>
+      <Modal.Header closeButton closeLabel={text.closeLabel}>
         <div className="project-modal-heading">
-          <Modal.Title>
+          <Modal.Title id="project-thesis-modal-title">
             Furniture E-commerce
           </Modal.Title>
-
-          <p>
-            Hệ thống thương mại điện tử nội thất
-            theo kiến trúc Microservices
-          </p>
+          <p>{text.subtitle}</p>
         </div>
       </Modal.Header>
 
       <Modal.Body>
-        {/* TỔNG QUAN */}
         <div className="project-modal-section">
           <h3>
-            <Layers3 size={19} />
-            Tổng quan dự án
+            <Layers3 size={19} aria-hidden="true" />
+            {text.overviewHeading}
           </h3>
 
-          <p>
-            Nghiên cứu và phát triển nền tảng thương mại
-            điện tử nội thất theo kiến trúc Microservices,
-            hướng đến xây dựng hệ thống có khả năng
-            mở rộng, dễ bảo trì và quản lý độc lập
-            các chức năng nghiệp vụ.
-          </p>
-
-          <p>
-            Hệ thống hỗ trợ hoạt động mua bán trực tuyến,
-            kết nối người mua và nhà bán hàng, đồng thời
-            tích hợp các dịch vụ thanh toán, vận chuyển
-            và gợi ý sản phẩm nhằm nâng cao trải nghiệm
-            người dùng.
-          </p>
+          {text.overview.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
 
-        {/* CHỨC NĂNG */}
         <div className="project-modal-section">
           <h3>
-            <CheckCircle2 size={19} />
-            Chức năng chính
+            <CheckCircle2 size={19} aria-hidden="true" />
+            {text.featuresHeading}
           </h3>
 
           <ul className="project-detail-list">
-            <li>
-              Xây dựng hệ thống quản lý sản phẩm,
-              danh mục, tồn kho và thông tin
-              nhà bán hàng.
-            </li>
-
-            <li>
-              Phát triển các chức năng thương mại
-              điện tử như giỏ hàng, đặt hàng, đánh giá
-              quản lý đơn hàng và theo dõi
-              quá trình mua sắm.
-            </li>
-
-            <li>
-              Tích hợp cổng thanh toán trực tuyến
-              VNPay và dịch vụ vận chuyển GHN.
-            </li>
-
-            <li>
-              Xây dựng hệ thống xác thực và
-              phân quyền người dùng theo vai trò,
-              hỗ trợ quản lý các chức năng
-              tương ứng với từng nhóm người dùng.
-            </li>
-
-            <li>
-              Phát triển chức năng quản lý
-              chương trình khuyến mãi và
-              hỗ trợ hoạt động bán hàng.
-            </li>
-
-            <li>
-              Xây dựng hệ thống gợi ý sản phẩm
-              dựa trên mức độ tương đồng và
-              hành vi tương tác của người dùng.
-            </li>
-
-            <li>
-              Phát triển giao diện quản trị
-              và quản lý dành cho các vai trò
-              trong hệ thống.
-            </li>
+            {text.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
           </ul>
         </div>
 
-        {/* KIẾN TRÚC HỆ THỐNG */}
         <div className="project-modal-section">
           <h3>
-            <Network size={19} />
-            Kiến trúc và giải pháp kỹ thuật
+            <Network size={19} aria-hidden="true" />
+            {text.architectureHeading}
           </h3>
 
           <ul className="project-detail-list">
-            <li>
-              Thiết kế hệ thống theo kiến trúc
-              Microservices, phân tách các
-              chức năng nghiệp vụ thành
-              những dịch vụ độc lập.
-            </li>
-
-            <li>
-              Sử dụng Spring Cloud Gateway,
-              Eureka và OpenFeign để hỗ trợ
-              định tuyến, khám phá dịch vụ
-              và giao tiếp giữa các Microservices.
-            </li>
-
-            <li>
-              Tích hợp Apache Kafka để xử lý
-              giao tiếp bất đồng bộ và
-              trao đổi sự kiện giữa các dịch vụ.
-            </li>
-
-            <li>
-              Kết hợp MySQL và MongoDB
-              để lưu trữ, quản lý dữ liệu
-              phù hợp với đặc điểm
-              của từng dịch vụ.
-            </li>
-
-            <li>
-              Áp dụng Spring Security, JWT
-              và RBAC để xác thực,
-              phân quyền và bảo vệ
-              tài nguyên hệ thống.
-            </li>
-
-            <li>
-              Áp dụng thuật toán Cosine Similarity
-              trong xây dựng chức năng
-              gợi ý sản phẩm.
-            </li>
+            {text.architecture.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
       </Modal.Body>

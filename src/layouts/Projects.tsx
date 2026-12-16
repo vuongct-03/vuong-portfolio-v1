@@ -1,151 +1,107 @@
-import { ArrowUpRight} from "lucide-react";
-import { Badge, Button, Card, Col, Row } from "react-bootstrap";
-import { projects } from "../data/projects";
-import ProjectDetailModal from "../Modal/ProjectLoCoModal";
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Badge, Button, Card, Col, Row } from "react-bootstrap";
+
+import { projects } from "../data/projects";
+import ProjectLoCoModal from "../Modal/ProjectLoCoModal";
 import ProjectThesisModal from "../Modal/ProjectThesisModal";
-export default function Projects(){
-  const [showLoCoDetail, setShowLoCoDetail] = useState(false);
-  const [showThesisDetail, setShowThesisDetail] = useState(false);
-    return (
-        <>
-            <section
-              id="projects"
-              className="portfolio-section"
-            >
-              <h2 className="section-title">
-                DỰ ÁN TIÊU BIỂU
-              </h2>
 
-              <Row className="g-3">
-                {projects.map((project) => (
-                  <Col xs={12} key={project.title}>
-                    <Card className="portfolio-card project-card">
-                      <Card.Body>
-                        <Row className="g-3">
-                          <Col xs={12} sm={4}>
-                            <div className="project-image">
-                              {project.image != "" ?                               
-                              <img
-                                style={{width: "100%", height: "60%"}}
-                                src={project.image}
-                                alt={project.title}
-                                loading="lazy"
-                              /> : null}
+const labels = {
+  vi: {
+    heading: "DỰ ÁN TIÊU BIỂU",
+    details: "Xem chi tiết dự án",
+  },
+  en: {
+    heading: "FEATURED PROJECTS",
+    details: "View project details",
+  },
+};
 
-                            </div>
-                          </Col>
+type ProjectId = (typeof projects)[number]["id"];
 
-                          <Col xs={12} sm={8}>
-                            <h3 className="card-heading">
-                              {project.title}
-                            </h3>
+type ProjectsProps = {
+  language: keyof typeof labels;
+};
 
-                            <h5 className="project-subtitle">
-                              {project.subtitle}
-                            </h5>
+export default function Projects({ language }: ProjectsProps) {
+  const [activeProject, setActiveProject] = useState<ProjectId | null>(null);
+  const { heading, details } = labels[language];
 
-                          </Col>
-                          <Col xs={12} sm={12}>
-                            <p>{project.description}</p>
+  const closeProject = () => setActiveProject(null);
 
-                            <div className="d-flex flex-wrap gap-2">
-                              {project.technologies.map(
-                                (tech) => (
-                                  <Badge
-                                    key={tech}
-                                    className="portfolio-tech"
-                                  >
-                                    {tech}
-                                  </Badge>
-                                )
-                              )}
-                            </div>
-                              
-                      {project.title == "OHQUAO & LÔCÔ Art Market" ? (
+  return (
+    <>
+      <section id="projects" className="portfolio-section">
+        <h2 className="section-title">{heading}</h2>
+
+        <Row className="g-3">
+          {projects.map((project) => {
+            const { title, subtitle, description } = project.content[language];
+
+            return (
+              <Col xs={12} key={project.id}>
+                <Card className="portfolio-card project-card">
+                  <Card.Body>
+                    <Row className="g-3">
+                      {project.image && (
+                        <Col xs={12} sm={4}>
+                          <div className="project-image">
+                            <img
+                              src={project.image}
+                              alt={title}
+                              loading="lazy"
+                              style={{ width: "100%", height: "60%" }}
+                            />
+                          </div>
+                        </Col>
+                      )}
+
+                      <Col xs={12} sm={project.image ? 8 : 12}>
+                        <h3 className="card-heading">{title}</h3>
+                        <p className="project-subtitle">{subtitle}</p>
+                      </Col>
+
+                      <Col xs={12}>
+                        <p>{description}</p>
+
+                        <div className="d-flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <Badge key={tech} className="portfolio-tech">
+                              {tech}
+                            </Badge>
+                          ))}
+                        </div>
+
                         <Button
                           variant="link"
                           className="project-detail-button"
-                          onClick={() => setShowLoCoDetail(true)}
-                          style={{color: "#5eead4"}}
+                          onClick={() => setActiveProject(project.id)}
+                          style={{ color: "#5eead4" }}
                         >
-                          Xem chi tiết dự án
-                          <ArrowUpRight size={16} />
+                          {details}{" "}
+                          <ArrowUpRight size={16} aria-hidden="true" />
                         </Button>
-                      ) : null}
+                      </Col>
+                    </Row>
+                  </Card.Body>
+                </Card>
+              </Col>
+            );
+          })}
+        </Row>
+      </section>
 
-                      {project.title == "Website Sản phẩm Nội thất" ? (
-                        <>
-                          {/* <div className="project-modal-section">
-                            <h3 className="mt-4">
-                              GitHub Repository
-                            </h3>
+      <ProjectLoCoModal
+        show={activeProject === "loco"}
+        onHide={closeProject}
+        language={language}
+      />
 
-                            <ul className="project-detail-list">
-                              <li>
-                                <strong>Frontend: </strong>
-                                <a href="https://github.com/vuongct-03/fe-kltn" target="_blank" rel="noopener noreferrer">fe-kltn <ExternalLink size={14} /></a>
-                              </li>
-
-                              <li>
-                                <strong>Product Service: </strong>
-                                <a  href="https://github.com/vuongct-03/product-service-v2" target="_blank" rel="noopener noreferrer">
-                                  product-service-v2 <ExternalLink size={14} />
-                                </a>
-                              </li>
-
-                              <li>
-                                <strong>Order Service: </strong>
-                                <a href="https://github.com/vuongct-03/order-service-v2" target="_blank" rel="noopener noreferrer">
-                                  order-service-v2 <ExternalLink size={14} />
-                                </a>
-                              </li>
-
-                              <li>
-                                <strong>User Service: </strong>
-                                <a href="https://github.com/vuongct-03/user-service-v2" target="_blank" rel="noopener noreferrer">
-                                  user-service-v2 <ExternalLink size={14} />
-                                </a>
-                              </li>
-
-                              <li>
-                                <strong>API Gateway: </strong>
-                                <a href="https://github.com/vuongct-03/gateway-api-service-v2" target="_blank" rel="noopener noreferrer">
-                                  gateway-api-service-v2 <ExternalLink size={14} />
-                                </a>
-                              </li>
-
-                              <li>
-                                <strong>Demo: </strong>
-                                <a href="https://www.youtube.com/watch?v=E2F_xpMJ_Ts" target="_blank" rel="noopener noreferrer">
-                                  Youtube <ExternalLink size={14} />
-                                </a>
-                              </li>
-                            </ul>
-                          </div> */}
-                          <Button
-                            variant="link"
-                            className="project-detail-button"
-                            onClick={() => setShowThesisDetail(true)}
-                            style={{color: "#5eead4"}}
-                          >
-                          Xem chi tiết dự án
-                          <ArrowUpRight size={16} />
-                        </Button>
-                        </>
-
-                      ) : null}
-                          </Col>
-                        </Row>
-                      </Card.Body>
-                    </Card>
-                  </Col>
-                ))}
-              </Row>
-            </section>
-
-          <ProjectDetailModal show={showLoCoDetail} onHide={() => setShowLoCoDetail(false)}/>
-          <ProjectThesisModal show={showThesisDetail} onHide={() => setShowThesisDetail(false)}/>
-        </>
-    )
+      <ProjectThesisModal
+        show={activeProject === "thesis"}
+        onHide={closeProject}
+        language={language}
+      />
+    </>
+  );
 }

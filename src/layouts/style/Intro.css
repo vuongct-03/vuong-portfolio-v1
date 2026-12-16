@@ -28,8 +28,7 @@
 .intro-hero__name {
   margin: 0;
   color: #2dd4bf;
-  font-size: 2.5rem;
-  font-size: clamp(1.6rem, 13cqi, 3.75rem);
+  font-size: clamp(1.6rem, 13cqi, 3.0rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.055em;
@@ -38,7 +37,7 @@
 .intro-hero__position {
   margin: 6px 0 0;
   font-size: 1.25rem;
-  font-size: clamp(1rem, 7cqi, 1.75rem);
+  font-size: clamp(1rem, 7cqi, 1.2rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -47,7 +46,7 @@
 .intro-hero__portrait {
   position: relative;
   isolation: isolate;
-  width: min(100%, 900px);
+  width: min(100%, 400px);
   aspect-ratio: 5 / 4;
   margin: 18px auto 0;
   overflow: hidden;

@@ -1,16 +1,20 @@
 import { Badge, Col, Row } from "react-bootstrap";
 import { skills } from "../data/skills";
 
-export default function Skills (){
+type SkillsProps = {
+  language: "vi" | "en";
+};
+
+export default function Skills ({ language }: SkillsProps){
     return (
         <>
             <section
               id="skills"
               className="portfolio-section"
             >
-              <h2 className="section-title">
-                KỸ NĂNG CÔNG NGHỆ
-              </h2>
+            <h2 className="section-title">
+              {language === "vi" ? "KỸ NĂNG CÔNG NGHỆ" : "TECHNICAL SKILL"}
+            </h2>
 
               <Row className="g-4">
                 {skills.map((skill) => (
