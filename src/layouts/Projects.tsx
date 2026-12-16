@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight} from "lucide-react";
 import { Badge, Button, Card, Col, Row } from "react-bootstrap";
 import { projects } from "../data/projects";
 import ProjectDetailModal from "../Modal/ProjectLoCoModal";
@@ -41,9 +41,9 @@ export default function Projects(){
                               {project.title}
                             </h3>
 
-                            <h4 className="project-subtitle">
+                            <h5 className="project-subtitle">
                               {project.subtitle}
-                            </h4>
+                            </h5>
 
                           </Col>
                           <Col xs={12} sm={12}>
@@ -76,7 +76,7 @@ export default function Projects(){
 
                       {project.title == "Website Sản phẩm Nội thất" ? (
                         <>
-                          <div className="project-modal-section">
+                          {/* <div className="project-modal-section">
                             <h3 className="mt-4">
                               GitHub Repository
                             </h3>
@@ -122,7 +122,7 @@ export default function Projects(){
                                 </a>
                               </li>
                             </ul>
-                          </div>
+                          </div> */}
                           <Button
                             variant="link"
                             className="project-detail-button"

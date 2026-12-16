@@ -21,10 +21,10 @@ export const projects: Project[] = [
     website: "https://locoartmarket.com",
   },
   {
-    title: "Website Sản phẩm Nội thất",
+    title: "Website thương mại Sản phẩm Nội thất",
     subtitle: "Hệ thống thương mại điện tử Microservices",
     description:
-      "Khóa luận tốt nghiệp - Xây dựng nền tảng thương mại điện tử nội thất theo kiến trúc Microservices. Tích hợp Kafka, Eureka, API Gateway, JWT, RBAC, VNPay, GHN và hệ thống gợi ý sản phẩm.",
+      "Xây dựng nền tảng thương mại điện tử nội thất theo kiến trúc Microservices. Tích hợp Kafka, Eureka, API Gateway, JWT, RBAC, VNPay, GHN và hệ thống gợi ý sản phẩm.",
     image: microservice_ime,
     technologies: [
       "Java",

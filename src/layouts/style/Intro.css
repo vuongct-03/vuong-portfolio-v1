@@ -1,75 +1,195 @@
+.intro-hero {
+  --intro-yellow: #ffbd26;
+  --intro-text: #f8f8f5;
+  --intro-muted: #c7c7c2;
 
-/* ===============================
-   INTRO PHOTO GALLERY
-================================ */
-
-.intro-gallery {
-  margin-top: 28px;
-  max-width: 420px;
-}
-
-.intro-image {
-  position: relative;
+  container-type: inline-size;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
+  padding: 28px 16px 22px;
+  border: 1px solid #2d2d2d;
+  border-radius: 20px;
+  /* background: #181818; */
+  color: var(--intro-text);
+  text-align: center;
+}
+
+.intro-hero__heading {
+  animation: intro-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-hero__greeting {
+  margin: 0 0 8px;
+  color: var(--intro-muted);
+  font-size: 0.9rem;
+}
+
+.intro-hero__name {
+  margin: 0;
+  color: #2dd4bf;
+  font-size: 2.5rem;
+  font-size: clamp(1.6rem, 13cqi, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.intro-hero__position {
+  margin: 6px 0 0;
+  font-size: 1.25rem;
+  font-size: clamp(1rem, 7cqi, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.intro-hero__portrait {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 900px);
+  aspect-ratio: 5 / 4;
+  margin: 18px auto 0;
   overflow: hidden;
-
-  border-radius: 12px;
-  background-color: #1e293b;
-  border: 1px solid rgba(148, 163, 184, 0.15);
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  border-radius: 0 0 20px 20px;
+  animation: intro-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
-.intro-image-small {
-  aspect-ratio: 1 / 1;
+.intro-hero__portrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: 29% 8% 5%;
+  border-radius: 56% 44% 48% 52% / 57% 48% 52% 43%;
+  background: linear-gradient(135deg, #2dd4bf, #0d9488 58%, #134e4a);
+  content: "";
+  animation: intro-halo 8s ease-in-out infinite alternate;
 }
 
-.vuong-img-3{
-    height: 260px !important;
-}
-
-.intro-image-large {
-  aspect-ratio: 16 / 9;
-}
-
-.intro-image img {
+.intro-hero__portrait img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-
-  /* căn giữa hình ảnh */
-  object-fit: cover;
-  object-position: center; 
-  /* */
-
-  transition: transform 0.5s ease;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 30%));
 }
 
-.intro-image:hover {
-  border-color: rgba(94, 234, 212, 0.45);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+.intro-hero__details {
+  animation: intro-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 230ms both;
 }
 
-.intro-image:hover img {
-  transform: scale(1.06);
+.intro-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
 }
 
-/* RESPONSIVE */
+.intro-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--intro-yellow);
+  border-radius: 999px;
+  background: var(--intro-yellow);
+  color: #181818;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
 
-@media (max-width: 991px) {
-  .intro-gallery {
-    max-width: 480px;
+.intro-hero__button--outline {
+  background: transparent;
+  color: var(--intro-yellow);
+}
+
+.intro-hero a:focus-visible {
+  outline: 2px solid var(--intro-yellow);
+  outline-offset: 3px;
+}
+
+.intro-hero__contact {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--intro-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.intro-hero__location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.intro-hero__location svg {
+  flex-shrink: 0;
+  color: var(--intro-yellow);
+}
+
+.intro-hero__contact a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-hero__button:hover {
+    transform: translateY(-2px);
+    background: #ffcf63;
+    color: #181818;
+  }
+
+  .intro-hero__contact a:hover {
+    color: var(--intro-yellow);
   }
 }
 
-@media (max-width: 575px) {
-  .intro-gallery {
-    margin-top: 22px;
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 
-  .intro-image {
-    border-radius: 9px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-halo {
+  from {
+    transform: translateY(3px) rotate(-8deg) scale(0.96);
+  }
+
+  to {
+    transform: translateY(-6px) rotate(7deg) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hero__heading,
+  .intro-hero__portrait,
+  .intro-hero__portrait::before,
+  .intro-hero__details {
+    animation: none;
+  }
+
+  .intro-hero__button {
+    transition: none;
+  }
+
+  .intro-hero__button:hover {
+    transform: none;
   }
 }

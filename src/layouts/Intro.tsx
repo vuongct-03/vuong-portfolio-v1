@@ -1,52 +1,43 @@
-
 import { MapPin } from "lucide-react";
-import { Col, Row } from "react-bootstrap";
 
-import vuong_img_1 from "../assets/vuong_img_1.jpg";
-import vuong_img_2 from "../assets/vuong_img_2.jpg";
-import vuong_img_3 from "../assets/vuong_img_3.jpg";
+import vuong_img_1 from "../assets/vuong_3.png";
 import "./style/Intro.css";
 
 export default function Intro() {
   return (
-    <>
-    
-      <a href="#about" className="portfolio-name">
-        Chế Vương
-      </a>
-        <p className="mt-2"></p>
-        <p>Zalo: 0346297372</p>
-        <p>email: vuongvuong2807@gmail.com</p>
-      <h2 className="portfolio-position">
-        Fullstack Developer
-      </h2>
+    <section className="intro-hero" aria-labelledby="intro-title">
+      <header className="intro-hero__heading">
+        <p className="intro-hero__greeting">Xin chào, mình là</p>
 
-      <div className="intro-gallery">
-        <Row className="g-2">
-          <Col xs={6}>
-            <div className="intro-image intro-image-small vuong-img-3">
-              <img src={vuong_img_3} alt="Chế Vương" />
-            </div>
-          </Col>
+        <h1 id="intro-title" className="intro-hero__name">
+          Chế Vương
+        </h1>
 
-          <Col xs={6}>
-            <div className="intro-image intro-image-small">
-              <img src={vuong_img_2} alt="Chế Vương" />
-            </div>
-          </Col>
+        <p className="intro-hero__position">Fullstack Developer</p>
+      </header>
 
-          <Col xs={12}>
-            <div className="intro-image intro-image-large">
-              <img src={vuong_img_1} alt="Chế Vương" />
-            </div>
-          </Col>
-        </Row>
+      <div className="intro-hero__portrait">
+        <img
+          src={vuong_img_1}
+          alt="Chân dung Chế Vương"
+          fetchPriority="high"
+        />
       </div>
 
-      <div className="portfolio-location">
-        <MapPin size={16} />
-        TP. Hồ Chí Minh, Việt Nam
+      <div className="intro-hero__details">
+
+        <div className="intro-hero__contact">
+          <p className="intro-hero__location">
+            <MapPin size={16} aria-hidden="true" />
+            <span>TP. Hồ Chí Minh, Việt Nam</span>
+          </p>
+
+          <a href="https://zalo.me/0346297372">Zalo 0346297372</a>
+          <a href="mailto:vuongvuong2807@gmail.com">
+            vuongvuong2807@gmail.com
+          </a>
+        </div>
       </div>
-    </>
+    </section>
   );
 }
