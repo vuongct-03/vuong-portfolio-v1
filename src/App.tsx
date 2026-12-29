@@ -14,6 +14,8 @@ export default function App() {
 
         <Route path="/dekon-vietnam" element={<Dekon />} />
 
+        <Route path="/fresher-backend-developer" element={<Dekon />} />
+
         <Route path="*" element={<h1>404 - Page Not Found</h1>} />
       </Routes>
     </BrowserRouter>
