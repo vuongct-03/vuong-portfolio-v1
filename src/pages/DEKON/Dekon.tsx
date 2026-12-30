@@ -115,11 +115,11 @@ export default function Dekon() {
                         : "Graduation Thesis Score: 8.3/10"}
                     </li>
 
-                    <li>
+                    {/* <li>
                     {isVi
                         ? "Có thể thực tập toàn thời gian."
                         : "Available for a full-time internship."}
-                    </li>
+                    </li> */}
                 </ul>
             </section>
 
